@@ -39,4 +39,4 @@ limbs.forEach((l,i)=>l.rotation.x=i<2?Math.sin(t*2+i*3)*.8-.4:0);
 const fighting=S.door2&&!S.end&&mode!=='menu'&&mode!=='cine';if(!fighting){ring.visible=false;this.hit=0;return}
 boss.rotation.y=Math.atan2(pos.x-20,pos.z-3.6);
 if(!Net.guest&&(this.slam-=dt)<0){this.slam=3.5;const all=[pos,...Net.others()].filter(q=>q.z<14);if(all.length){const q=all[Math.floor(Math.random()*all.length)];this.strike(q.x,q.z);Net.send({k:[q.x,q.z]})}}
-if(this.hit>0&&(this.hit-=dt)<=0){ring.visible=false;Snd.scare();if(mode==='play'&&this.safe<0&&Math.hypot(pos.x-ring.position.x,pos.z-ring.position.z)<2.2)caught(boss.position)}};
+if(this.hit>0&&(this.hit-=dt)<=0){ring.visible=false;Snd.slam();if(mode==='play'&&this.safe<0&&Math.hypot(pos.x-ring.position.x,pos.z-ring.position.z)<2.2)caught(boss.position)}};

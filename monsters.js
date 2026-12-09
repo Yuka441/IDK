@@ -19,5 +19,6 @@ const seen=best&&d<14&&World.sight(p,best);
 if(seen){if(!this.chase){Snd.scare()}this.chase=true;this.lost=0;this.goal=best}else if(this.chase&&(this.lost+=dt)>5){this.vanish();return}
 if((this.think-=dt)<0){this.think=.5;if(seen)this.goal={x:best.x,z:best.z};else if(!this.path.length)this.goal=World.randomCell();
 this.path=World.path(p,this.goal)}
+if(this.roar>0){this.roar-=dt;return}
 const n=this.path[0]||(seen&&best);if(!n)return;const dx=n.x-p.x,dz=n.z-p.z,l=Math.hypot(dx,dz);
 if(l<.3){this.path.shift();return}const v=Math.min(l,(this.chase?4.6:2)*dt);p.x+=dx/l*v;p.z+=dz/l*v;this.mesh.rotation.y=Math.atan2(dx,dz)}};

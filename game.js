@@ -91,7 +91,7 @@ let lx,ly;addEventListener('pointermove',e=>{if(e.pointerId===sid){const x=(e.cl
 if(e.pointerId===lid&&mode==='play'){const k=$('sens').value/1000;yaw-=(e.clientX-lx)*k;pitch=Math.max(-1.2,Math.min(1.2,pitch-(e.clientY-ly)*k));lx=e.clientX;ly=e.clientY}});
 const up=e=>{if(e.pointerId===sid){sid=null;move.x=move.y=0;$('stick').firstElementChild.style.translate='0 0'}if(e.pointerId===lid)lid=null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='KeyE')use();if(e.code==='KeyQ')use('blue');if(e.code==='KeyR')use('orange')});addEventListener('keyup',e=>keys[e.code]=0);
-function loop(now){requestAnimationFrame(loop);if(typeof Net==="undefined"||typeof Menu==="undefined")return;const dt=Math.min(.05,(now-last)/1000||0);last=now;
+function loop(now){requestAnimationFrame(loop);if(typeof Net==="undefined"||typeof Epic==="undefined")return;const dt=Math.min(.05,(now-last)/1000||0);last=now;
 const online=Net.live();if(mode==='pause'&&!online)return renderer.render(scene,camera);t+=dt;Anim.update(dt);
 if(mode==='play'){let mx=move.x+(keys.KeyD||0)-(keys.KeyA||0),mz=move.y+(keys.KeyS||0)-(keys.KeyW||0);const l=Math.hypot(mx,mz);
 if(l>.1){const fast=run||keys.ShiftLeft,v=(fast?6:3.5)*dt/Math.max(1,l),dx=(mx*Math.cos(yaw)+mz*Math.sin(yaw))*v,dz=(mz*Math.cos(yaw)-mx*Math.sin(yaw))*v;
@@ -101,7 +101,7 @@ if(mode!=='cine'&&mode!=='dead'&&mode!=='menu'){camera.position.set(pos.x,1.7+Ma
 if(mode==='menu')Menu.frame(dt,t);else Menu.light.intensity=0;
 if(S.door1&&mode!=='cine'&&mode!=='menu'){if(!Net.guest)Monster.ai(dt,[...(mode==='dead'?[]:[pos]),...Net.others()]);
 const m=Monster.mesh.position;if(mode==='play'&&Monster.active&&Math.hypot(m.x-pos.x,m.z-pos.z)<1.2)caught()}
-Monster.animate(t);Yellow.update(dt);Yellow.boss(dt,t);Horror.update(dt,t);V4.update(dt);Net.tick(dt);World.flicker-=dt;
+Monster.animate(t);Yellow.update(dt);Yellow.boss(dt,t);Horror.update(dt,t);V4.update(dt);SFX.update(dt);Epic.update(dt,t);Net.tick(dt);World.flicker-=dt;
 World.lamps.forEach((l,i)=>l.intensity=(World.flicker>0||Monster.chase||i===3)&&Math.random()<.15?.1:.8);
 World.gears.forEach(g=>g.rotation.z+=S.power?dt:0);World.items.core.rotation.y+=dt;World.dust.position.y=Math.sin(t*.3)*.2;
 renderer.render(scene,camera)}requestAnimationFrame(loop);
