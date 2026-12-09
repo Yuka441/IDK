@@ -16,7 +16,7 @@ const mixer=new THREE.AnimationMixer(o),clip=(...names)=>{let c;for(const n of n
 const kind=/run/i.test(names[0])?/run/i:/walk/i.test(names[0])?/walk/i:/spell/i.test(names[0])?/attack|spell/i:/idle/i;
 c=c||r.animations.find(x=>kind.test(x.name))||r.animations[0];if(!c)return{play(){},setEffectiveWeight(){}};const act=mixer.clipAction(c);if(night&&c.name==='attack')act.timeScale=2.5;if(all)act.timeScale=c.name==='run'?2.2:c.name==='walk'?1.15:1;return act};
 done&&done(mixer,clip,o)};
-loader.load(file,ready(true),undefined,()=>loader.load(KK+'Skeleton_'+name+'.glb',ready(false),undefined,()=>say('Sem ligação ao modelo 3D: a usar o monstro de recurso')))}
+loader.load(file,ready(true),undefined,()=>loader.load(KK+'Skeleton_'+name+'.glb',ready(false),undefined,()=>say('3D model unavailable: using the backup monster')))}
 let anim=null,bite,walk,run2,foe,king,idle,cast;
 skeleton('Warrior',Monster.mesh,1.4,(m,clip)=>{foe=m;walk=clip('Walking_D_Skeletons','Walking_A');run2=clip('Running_A');walk.play();run2.play();anim={idle:clip('idle','Idle'),walk,run:run2,crouch:clip('crouch','Idle'),lunge:clip('lunge','Running_A'),roar:clip('attack','Taunt')}});
 skeleton('Mage',boss,1.3,(m,clip)=>{king=m;idle=clip('Idle');cast=clip('Spellcast_Raise','Spellcast_Shoot');idle.play();cast.play()});
@@ -45,6 +45,6 @@ for(const[n,k]of warped)n.scale.setScalar(k);
 World.items.f1.visible=!S.f1;World.items.f2.visible=!S.f2;
 if(Cine.on&&Monster.chase){camera.position.x+=(Math.random()-.5)*.06;camera.position.y+=(Math.random()-.5)*.06}}};
 Cine.chase=function(end){Monster.spawn(36,24);this.play([
-[1.8,'O gerador acordou-o.',()=>{World.flicker=5;this.fly([20,1.7,24],[22,1.4,24],1.8,[36,2.5,24])}],
-[2.2,'FOGE!',()=>{Monster.chase=true;Snd.scare();const p=Monster.mesh.position;Anim.add(2.2,k=>{p.x=36-10*k;camera.lookAt(p.x,2.4,24)})}]],
+[1.8,'The generator woke it up.',()=>{World.flicker=5;this.fly([20,1.7,24],[22,1.4,24],1.8,[36,2.5,24])}],
+[2.2,'RUN!',()=>{Monster.chase=true;Snd.scare();const p=Monster.mesh.position;Anim.add(2.2,k=>{p.x=36-10*k;camera.lookAt(p.x,2.4,24)})}]],
 ()=>{Monster.mesh.position.set(4,0,24);Monster.chase=true;Monster.lost=0;Monster.goal={x:pos.x,z:pos.z};Monster.path=World.path(Monster.mesh.position,pos);end()})};

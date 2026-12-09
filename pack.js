@@ -36,6 +36,6 @@ for(const[n,s]of[['blue',-1],['orange',1]]){const h=makeHand(COL[n]);h.position.
 const Pack={had:false,update(dt,t){const has=!!S.pack;bag.visible=!has;bag.position.y=1.45+Math.sin(t*2)*.06;bag.rotation.y=Math.sin(t*.8)*.5;
 for(const k in gloves)gloves[k].visible=has&&mode!=='menu';
 $('bBlue').style.opacity=$('bOrange').style.opacity=has?1:.3;
-if(has&&!this.had&&mode==='play'){Snd.pick();Snd.door();say('Braços-Mola equipados! Experimenta a mão azul.');
+if(has&&!this.had&&mode==='play'){Snd.pick();Snd.door();say('Spring Arms equipped! Try the blue hand.');
 for(const g of Object.values(gloves))Anim.add(1,k=>{g.scale.setScalar(.05+.95*k);g.rotation.z=(1-k)*6})}
 this.had=has}};
