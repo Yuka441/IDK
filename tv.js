@@ -4,10 +4,10 @@ const sc=document.createElement('canvas');sc.width=240;sc.height=180;const g=sc.
 const tvx=48,tvz=18.55,wood=mat(0xffffff,{map:woodTv,roughness:.7});
 box(1.5,.75,1,mat(0x3a2a1c,{map:woodTv}),tvx,.375,tvz+.1);
 const body=World.items.tv=box(1.4,1.05,.95,wood,tvx,1.275,tvz);
-const screen=new THREE.Mesh(new THREE.PlaneGeometry(.88,.68),new THREE.MeshBasicMaterial({map:screenTex}));screen.position.set(-.18,0,.48);body.add(screen);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(.88,.68),new THREE.MeshBasicMaterial({map:screenTex}));scr.position.set(-.18,0,.48);body.add(scr);
 const knob=mat(0xd3c9a8,{metalness:.6});for(let i=0;i<2;i++){const k=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.06,10),knob);k.rotation.x=Math.PI/2;k.position.set(.5,.22-i*.3,.49);body.add(k)}
 for(const s of[-1,1]){const a=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.1,5),mat(0xaaaaaa,{metalness:.9}));a.position.set(s*.25,.52+.5,0);a.rotation.z=-s*.5;body.add(a)}
-const crate2=box(1,.6,1,mat(0x6a5238,{map:noise}),76,.3,48),vhs=World.items.vhs=box(.62,.1,.35,mat(0xffffff,{map:tape,emissive:0x221111}),76,.65,48);vhs.rotation.y=.5;
+const crate2=box(1,.6,1,mat(0x6a5238,{map:noise}),76,.3,48),vhs=World.items.vhs=box(.62,.1,.35,mat(0xffffff,{map:tapeT,emissive:0x221111}),76,.65,48);vhs.rotation.y=.5;
 const glow=new THREE.PointLight(0x66aaff,0,9);glow.position.set(tvx,1.4,tvz+1.4);scene.add(glow);lamps.push(glow);
 label.tv='Old TV';label.vhs='VHS tape';
 const SCRIPT=[
