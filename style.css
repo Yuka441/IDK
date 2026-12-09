@@ -17,3 +17,15 @@ h1{font-size:34px;color:#d9a13b;text-shadow:3px 3px #5c1410}h1 small{display:blo
 output{font-size:28px;height:34px;letter-spacing:8px}#pad div{display:grid;grid-template-columns:repeat(3,60px);gap:5px}#pad button{padding:5px}
 #rotate{display:none;position:fixed;inset:0;z-index:9;background:#000;place-items:center}
 @media(orientation:portrait){#rotate{display:grid}}
+
+/* PC */
+body.pc #stick,body.pc #bUse,body.pc #bBlue,body.pc #bOrange,body.pc #bRun,body.pc #bPause{display:none!important}
+body.pc #rotate{display:none!important}
+body.pc #dot{pointer-events:none}
+body.pc *{cursor:default}body.pc canvas{cursor:crosshair}
+#pcHint{position:fixed;bottom:10px;left:50%;translate:-50% 0;font-size:13px;color:#e9e2d0cc;text-shadow:1px 1px 3px #000;background:#0008;padding:5px 12px;border-radius:6px;white-space:nowrap;pointer-events:none}
+#pcHint b{color:#d9a13b;font-weight:400}
+#pcClick{display:none;position:fixed;left:50%;top:62%;translate:-50% 0;font-size:20px;text-shadow:1px 1px 4px #000;background:#000a;padding:8px 18px;border-radius:6px;pointer-events:none}
+body.pc #menu button:hover:not(:disabled){border-color:#ff8a1f;cursor:pointer}
+body.pc button{cursor:pointer}
+@media(min-width:1000px){body.pc #goal,body.pc #inv{font-size:17px}body.pc #msg{font-size:20px}}

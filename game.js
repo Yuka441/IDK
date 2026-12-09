@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),S4=4;
 const MAP=['###############################','#.........#####################','#.........#####################','#.........#####################','#####2#########################','#...#.#...#...................#','#...........##.##.###.#.......#','#...#.#...#.#...#...#.#..##...#','###.#.#.###.#.#.###...#.......#','#.............#.....#.........#','#####1#######.###.###.####.####','#.........#.....#.....#.......#','#.........#.....#.....#.......#','#####g#########################'];
-const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+const renderer=new THREE.WebGLRenderer({antialias:!/iPhone|iPad|Android/i.test(navigator.userAgent),powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x050403);scene.fog=new THREE.FogExp2(0x050403,.045);
 const camera=new THREE.PerspectiveCamera(70,1,.1,90);camera.rotation.order='YXZ';scene.add(camera);
