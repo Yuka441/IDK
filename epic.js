@@ -71,8 +71,8 @@ const state=this.force||(mode==='menu'?'idle':this.roar>0?'roar':Monster.chase?(
 for(const k in anim){const a=anim[k];this.w[k]=(this.w[k]||0)+((k===state?1:0)-(this.w[k]||0))*Math.min(1,dt*7);a.play();a.setEffectiveWeight(this.w[k])}foe.update(mode==='menu'?dt*.5:dt);
 this.lean+=((state==='run'||state==='lunge'?.28:0)-this.lean)*dt*5;m.rotation.x=this.lean;m.position.y=this.lean>.1?Math.abs(Math.sin(t*11))*.18:0;m.rotation.z=Math.random()<.03?(Math.random()-.5)*.25:m.rotation.z*.85}
 // boss: respira, levanta-se e esmaga
-const hit=Yellow.hit,aim=hit>.35?-.3:hit>0?.6:0;boss.rotation.x+=(aim-boss.rotation.x)*Math.min(1,dt*(aim>0?18:4));
-boss.scale.set(2,2+Math.sin(t*1.7)*.05,2);boss.position.y=hit>.35?(1.3-hit)*.5:0;
+const hit=Yellow.hit,aim=hit>.35?-.3:hit>0?.6:(this.lean||0);boss.rotation.x+=(aim-boss.rotation.x)*Math.min(1,dt*(aim>0?18:4));
+boss.scale.set(2,2+Math.sin(t*1.7)*.05,2);boss.position.y=(hit>.35?(1.3-hit)*.5:0)+(this.bob||0)-(this.rise||0);
 if(this.prev>0&&hit<=0)this.quake=.5;this.prev=hit;this.quake-=dt;
 if(this.finale){boss.visible=true;boss.rotation.x=-this.fall*1.1;boss.position.y=-this.fall*this.fall*8;World.items.core.rotation.y+=dt*8}
 const s=Math.max(this.shake,this.quake>0&&mode==='play'?this.quake*.3:0);if(s){camera.position.x+=(Math.random()-.5)*s;camera.position.y+=(Math.random()-.5)*s}
