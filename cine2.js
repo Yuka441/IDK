@@ -5,7 +5,7 @@ function sh(d,text,cam,look,f0=70,f1=f0,fn,o={}){const cc=curveOf(cam),lc=curveO
 return[d,text,()=>{fn&&fn();if(o.light){CL.color.setHex(o.light[0]);CL.position.set(o.light[1],o.light[2],o.light[3]);CL.intensity=o.light[4]}
 Anim.add(d,()=>{const k=Math.min(1,e.t/e.dur),u=o.ease==='in'?k*k:o.ease==='out'?1-(1-k)*(1-k):o.ease==='lin'?k:k*k*(3-2*k);
 camera.position.copy(cc?cc.getPoint(u):V3(cam[0]).lerp(V3(cam[cam.length-1]),u));camera.lookAt(lc?lc.getPoint(u):V3(look[0]).lerp(V3(look[look.length-1]),u));
-if(o.roll)camera.rotateZ(o.roll*u);camera.fov=f0+(f1-f0)*u;camera.updateProjectionMatrix()});const e=Anim.list[Anim.list.length-1]}]}
+if(o.roll)camera.rotateZ(o.roll*u);camera.fov=f0+(f1-f0)*u+(Cine.kick||0);camera.updateProjectionMatrix()});const e=Anim.list[Anim.list.length-1]}]}
 {const stop=Cine.stop;Cine.stop=function(){CL.intensity=0;Epic.rise=0;return stop.call(this)}}
 Cine.intro=function(end){const f=$('fade'),go=()=>{Monster.vanish();Anim.door(World.gate,false);end()};f.style.opacity=1;this.play([
 [3.6,'"They still remember you. Come back."',()=>{scene.fog.density=.016;camera.position.set(20,20,95);nar('They still remember you. Come back.',3);Aud.whisper()}],

@@ -4,7 +4,7 @@ if(navigator.audioSession)navigator.audioSession.type='playback';
 const c=this.ctx=new(window.AudioContext||window.webkitAudioContext)();c.resume();
 this.out=c.createGain();this.out.gain.value=this.vol;const comp=c.createDynamicsCompressor();this.out.connect(comp).connect(c.destination);
 const ir=c.createBuffer(2,c.sampleRate*2.2,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
-this.rev=c.createConvolver();this.rev.buffer=ir;const wet=c.createGain();wet.gain.value=.45;this.rev.connect(wet).connect(this.out);
+this.rev=c.createConvolver();this.rev.buffer=ir;const wet=this.wetG=c.createGain();wet.gain.value=.45;this.rev.connect(wet).connect(this.out);
 this.white=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const w=this.white.getChannelData(0);for(let i=0;i<w.length;i++)w[i]=Math.random()*2-1;
 // vento e zumbido contínuos
 const wind=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),depth=c.createGain();
