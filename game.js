@@ -57,7 +57,7 @@ function aim(range){const look=camera.getWorldDirection(new THREE.Vector3()),all
 for(const k in all){const o=all[k];if(!o.visible||(k==='door1'&&S.door1))continue;const v=o.position.clone().sub(camera.position),d=v.length();
 if(d<best&&v.normalize().dot(look)>.86&&(k==='door1'||World.sight(pos,{x:pos.x+(o.position.x-pos.x)*.8,z:pos.z+(o.position.z-pos.z)*.8}))){best=d;id=k}}return id}
 function use(hand){if(mode!=='play')return;if(hand&&!S.pack)return say('You don’t have the Spring Arms yet');if(hand==='green')return Hands.stun();if(hand==='red')return Hands.flare();const look=camera.getWorldDirection(new THREE.Vector3());
-const targets=allTargets(),id=aim(hand?14:3.5);if(id==='card'&&!hand)return say(S.pack?'It’s too high. Use the blue hand.':'It’s too high. Find something that can reach it.');if(!hand&&(id==='source'||id==='gen'))hand='orange';if(!hand&&/^[bs][123]$/.test(id))hand='orange';
+const targets=allTargets(),id=aim(hand?14:3.5);if(id==='card'&&!hand)return say(S.pack?'It’s too high. Use the blue hand.':'It’s too high. Find something that can reach it.');
 if(hand)Anim.hand(camera,hand==='blue'?0x39a0ff:0xff8a1f,id?targets[id].position.clone():camera.position.clone().addScaledVector(look,6),['card','f1','f2'].includes(id)?targets[id]:null);
 if(!id)return say('Nothing in reach. Aim at the object.');
 if(['g1','g2','g3'].includes(id)){if(S['m'+id[1]])say('You already won this game');else Fun.open(id)}
@@ -103,7 +103,7 @@ addEventListener('pointerdown',e=>{if(mode!=='play'||e.target.closest('button'))
 let lx,ly;addEventListener('pointermove',e=>{if(e.pointerId===sid){const x=(e.clientX-sx)/50,y=(e.clientY-sy)/50,l=Math.max(1,Math.hypot(x,y));move.x=x/l;move.y=y/l;$('stick').firstElementChild.style.translate=`${move.x*35}px ${move.y*35}px`}
 if(e.pointerId===lid&&mode==='play'){const k=$('sens').value/1000;yaw-=(e.clientX-lx)*k;pitch=Math.max(-1.2,Math.min(1.2,pitch-(e.clientY-ly)*k));lx=e.clientX;ly=e.clientY}});
 const up=e=>{if(e.pointerId===sid){sid=null;move.x=move.y=0;$('stick').firstElementChild.style.translate='0 0'}if(e.pointerId===lid)lid=null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
-addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='KeyE')use();if(e.code==='KeyQ')use('blue');if(e.code==='KeyR')use('orange')});addEventListener('keyup',e=>keys[e.code]=0);
+addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='KeyE')use();});addEventListener('keyup',e=>keys[e.code]=0);
 function loop(now){requestAnimationFrame(loop);if(typeof Net==="undefined"||typeof Jump==="undefined")return;const dt=Math.min(.05,(now-last)/1000||0);last=now;
 const online=Net.live();if(mode==='pause'&&!online)return renderer.render(scene,camera);t+=dt;Anim.update(dt);
 if(mode==='play'){let mx=move.x+(keys.KeyD||0)-(keys.KeyA||0),mz=move.y+(keys.KeyS||0)-(keys.KeyW||0);const l=Math.hypot(mx,mz);
